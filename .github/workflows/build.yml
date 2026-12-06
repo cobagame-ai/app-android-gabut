@@ -19,6 +19,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Simpan kunci debug (supaya update APK bisa menimpa versi lama)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -28,12 +34,12 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: snake-apk
+          name: game-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Snake build ${{ github.run_number }}
+          name: Pertempuran Piksel build ${{ github.run_number }}
           files: app/build/outputs/apk/debug/app-debug.apk
